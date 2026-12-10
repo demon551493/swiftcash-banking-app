@@ -2,157 +2,115 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07110d">
+<meta name="description" content="SwiftCash is a responsive, front-end-only banking app demo with simulated transfers, bill payments, and multi-currency balances.">
 <title>SwiftCash — Banking Demo</title>
 <style>
-:root{--bg:#f4f7f5;--ink:#102019;--muted:#708078;--green:#00c875;--dark:#07110d;--line:#e6ece8;--white:#fff;--red:#df5555}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
-.sidebar{background:var(--dark);color:white;padding:28px 18px;display:flex;flex-direction:column;gap:30px}.brand{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:850;letter-spacing:-.8px;padding:0 12px}.logo{width:37px;height:37px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#062014;font-weight:950;font-size:23px}
-.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#aab8b0;text-align:left;padding:13px 14px;border-radius:12px;font-weight:650;display:flex;gap:13px;align-items:center}.nav button.active,.nav button:hover{background:#17251e;color:white}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;border-top:1px solid #26342c;padding:18px 10px 0;color:#91a097;font-size:12px;line-height:1.6}
-main{min-width:0;padding:28px 34px 46px;max-width:1400px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:16px}.eyebrow{color:var(--muted);font-size:13px;font-weight:650}.topbar h1{font-size:27px;margin:3px 0 0;letter-spacing:-1px}.user{display:flex;align-items:center;gap:10px}.avatar{width:39px;height:39px;border-radius:50%;background:#d7f5e6;color:#087d4b;display:grid;place-items:center;font-weight:800}.user small{display:block;color:var(--muted);font-size:12px}
-.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:20px}.balance{background:var(--dark);color:white;border-radius:22px;padding:26px;position:relative;overflow:hidden;min-height:205px}.balance:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #26372e;border-radius:50%;right:-55px;top:-100px;box-shadow:0 0 0 25px #0b1811,0 0 0 50px #0b1811}.balance>*{position:relative;z-index:1}.balance .eyebrow{color:#a7b5ac}.amount{font-size:42px;font-weight:850;letter-spacing:-1.8px;margin:12px 0 20px}.balance-foot{display:flex;align-items:center;justify-content:space-between;color:#b5c3ba;font-size:12px}.pill{background:#163b2a;color:#79edb2;padding:7px 10px;border-radius:30px;font-weight:700}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px}.action{background:white;border:1px solid var(--line);border-radius:15px;padding:15px 8px;text-align:center;color:var(--ink);font-weight:700;font-size:12px}.action span{display:grid;place-items:center;width:38px;height:38px;background:#e9fbf2;color:#00995a;border-radius:12px;margin:0 auto 9px;font-size:19px}
-.card{background:white;border:1px solid var(--line);border-radius:19px;padding:21px}.card h2{font-size:16px;margin:0 0 16px;letter-spacing:-.3px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 0 13px}.section-head h2{font-size:17px;margin:0}.link{border:0;background:transparent;color:#00995a;font-weight:750;font-size:12px}
-.transaction{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0;padding-bottom:0}.tx-icon{width:40px;height:40px;border-radius:13px;background:#f0f5f2;display:grid;place-items:center;font-size:17px}.tx-info{flex:1;min-width:0}.tx-info b{font-size:13px}.tx-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.tx-amount{font-size:13px;font-weight:800}.positive{color:#00995a}.negative{color:var(--ink)}
-.mini-card{background:linear-gradient(135deg,#12251b,#07110d);border-radius:18px;color:white;padding:20px;min-height:165px;position:relative;overflow:hidden}.mini-card:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #345442;border-radius:50%;right:-40px;bottom:-70px;box-shadow:0 0 0 18px #14291e}.mini-card>*{position:relative;z-index:1}.chip{width:31px;height:23px;border-radius:5px;background:linear-gradient(135deg,#d5c88c,#8c8050);margin:17px 0}.card-number{letter-spacing:2px;font-size:13px;margin:10px 0}.card-meta{display:flex;justify-content:space-between;color:#d0d9d3;font-size:10px;text-transform:uppercase}
-.stat{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.stat:last-child{border:0}.muted{color:var(--muted)}
-.form-card{max-width:620px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;font-weight:750;color:#4d5c54}.field input{width:100%;padding:13px 14px;border:1px solid #dce5df;border-radius:11px;background:white;outline:none}.field input:focus{border-color:#00b96b;box-shadow:0 0 0 3px #00c87518}.btn{border:0;border-radius:11px;padding:13px 18px;background:var(--green);color:#062014;font-weight:850}.btn.secondary{background:#edf3ef;color:#20372a}.btn.full{width:100%;margin-top:8px}.notice{background:#fff7df;border:1px solid #f3e3ac;color:#72591a;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.5;margin-bottom:18px}
-.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.feature{padding:18px;background:white;border:1px solid var(--line);border-radius:16px}.feature .symbol{font-size:22px}.feature h3{font-size:14px;margin:12px 0 5px}.feature p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
-.mobile-nav{display:none}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#102019;color:white;padding:12px 18px;border-radius:12px;font-size:13px;box-shadow:0 8px 30px #0002;display:none;z-index:10}
-@media(max-width:850px){.app{display:block}.sidebar{display:none}main{padding:22px 17px 90px}.grid{grid-template-columns:1fr}.topbar h1{font-size:23px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.mobile-nav button{border:0;background:transparent;color:#75837b;font-size:10px;display:grid;gap:4px;justify-items:center}.mobile-nav button.active{color:#00995a;font-weight:800}.mobile-nav span{font-size:18px}.actions{gap:7px}.action{padding:12px 4px}.amount{font-size:36px}}
-@media(max-width:420px){.feature-grid{grid-template-columns:1fr}.user .user-name{display:none}.balance{padding:22px}.actions{grid-template-columns:repeat(4,1fr)}}
+:root{color-scheme:light;--bg:#f4f7f5;--ink:#12231a;--muted:#75847b;--green:#00c875;--dark:#07110d;--line:#e4ebe6;--white:#fff;--red:#cf5151;--shadow:0 12px 35px #0e24150b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:246px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;background:var(--dark);color:#fff;padding:27px 17px;display:flex;flex-direction:column;gap:32px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px;font-size:21px;font-weight:850;letter-spacing:-.7px}.logo{width:34px;height:34px;border-radius:12px;background:var(--green);color:#052215;display:grid;place-items:center;font-weight:900}.nav{display:grid;gap:7px}.nav button,.mobile-nav button{border:0;background:transparent;color:#aab8b0;text-align:left;padding:12px 13px;border-radius:12px;font-weight:650;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#ffffff12;color:#fff}.nav .ico{width:20px;text-align:center;font-size:18px}.side-bottom{margin-top:auto;color:#93a39a;font-size:11px;line-height:1.9;padding:0 9px}.side-bottom strong{color:#d5dfd9}.main-wrap{min-width:0}main{max-width:1450px;padding:30px 36px 55px;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:27px}.eyebrow{font-size:12px;color:var(--muted);font-weight:650}.topbar h1{font-size:27px;letter-spacing:-1px;margin:6px 0 0}.user{display:flex;gap:10px;align-items:center}.avatar{width:40px;height:40px;border-radius:50%;background:#dbf5e8;color:#14603b;display:grid;place-items:center;font-weight:800}.user-name{font-size:12px}.user-name small{display:block;color:var(--muted);margin-top:3px}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:20px}.balance{background:radial-gradient(ellipse at 92% 10%,#1b4931 0,transparent 36%),linear-gradient(135deg,#10251a,#07110d);color:#fff;border-radius:22px;padding:27px;min-height:195px;box-shadow:var(--shadow)}.balance .eyebrow{color:#b4c6bc}.amount{font-size:clamp(34px,5vw,47px);font-weight:780;letter-spacing:-2px;margin:15px 0 19px}.balance-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#cad5ce;font-size:12px}.pill{border-radius:20px;background:#ffffff16;padding:7px 10px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 24px}.action{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px 7px;color:var(--ink);font-weight:650;box-shadow:var(--shadow)}.action:hover,.feature:hover{transform:translateY(-1px);border-color:#b9ddc9}.action span{display:block;color:#008d54;font-size:21px;margin-bottom:5px}.card,.feature{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.card h2{font-size:16px;margin:0 0 15px;letter-spacing:-.3px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.section-head h2{font-size:16px;margin:0}.link{border:0;background:none;color:#008d54;font-weight:700}.transaction{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0;padding-bottom:0}.tx-icon{width:40px;height:40px;flex:none;border-radius:13px;background:#eff5f1;display:grid;place-items:center;font-size:18px}.tx-info{min-width:0;flex:1}.tx-info b{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx-info small{color:var(--muted);font-size:11px;display:block;margin-top:4px}.tx-amount{font-size:13px;font-weight:750;white-space:nowrap}.negative{color:var(--ink)}.positive{color:#008e54}.mini-card{background:radial-gradient(circle at 90% 15%,#36704f,transparent 35%),linear-gradient(135deg,#12251b,#07110d);border-radius:17px;color:white;padding:19px;min-height:165px;position:relative;overflow:hidden}.mini-card:after{content:"";position:absolute;width:185px;height:185px;border:1px solid #ffffff16;border-radius:50%;right:-65px;bottom:-105px;box-shadow:0 0 0 20px #ffffff08,0 0 0 42px #ffffff06}.chip{width:34px;height:26px;background:linear-gradient(135deg,#f5d992,#b58d45);border-radius:6px;margin:22px 0 16px}.card-number{letter-spacing:2px;font-size:14px}.card-foot{display:flex;justify-content:space-between;margin-top:13px;font-size:10px;color:#d7e1da}.stat{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.stat:last-child{border:0}.muted{color:var(--muted)}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;font-weight:750;color:#4d5c54}.field input,.field select,select.currency{width:100%;padding:12px 13px;border:1px solid #dce5df;border-radius:11px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,select.currency:focus{border-color:#00a962;box-shadow:0 0 0 3px #00c8751c}.form-card{max-width:680px}.btn{border:0;background:#00b968;color:#052215;border-radius:11px;padding:13px 16px;font-weight:800}.btn:hover{background:#00d17a}.btn.secondary{background:#eff7f1;color:#17633d;border:1px solid #d9eae0}.btn.full{width:100%;margin-top:6px}.notice{background:#fff8e9;border:1px solid #f1dfb3;color:#70591d;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.55;margin-bottom:17px}.notice strong{color:#594411}.demo-banner{background:#e8f7ed;color:#225c38;border:1px solid #cae9d3;border-radius:12px;padding:11px 14px;font-size:12px;margin-bottom:17px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.feature{transition:transform .15s,border-color .15s}.feature .symbol{font-size:22px;color:#008d54}.feature h3{margin:9px 0 6px;font-size:15px}.feature p{color:var(--muted);font-size:12px;line-height:1.6;min-height:40px}.page-intro{margin:0 0 18px;color:var(--muted);font-size:13px}.toolbar{display:flex;gap:12px;align-items:center}.toolbar label{font-size:12px;color:var(--muted);font-weight:700}.toolbar select{width:auto;min-width:135px}.empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}.toast{position:fixed;z-index:10;bottom:22px;left:50%;transform:translateX(-50%);background:#102019;color:#fff;padding:13px 18px;border-radius:12px;font-size:13px;box-shadow:0 8px 30px #0003;display:none;max-width:calc(100vw - 30px)}.mobile-nav{display:none}.helptext{font-size:11px;color:var(--muted);line-height:1.5}.currency-row{display:flex;align-items:center;gap:12px}.currency-row select{max-width:160px}.bill-pay-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr);gap:20px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.app{display:block}.sidebar{display:none}main{padding:22px 18px 92px}.grid,.bill-pay-grid{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:7px 4px max(7px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px #1020190d}.mobile-nav button{color:#6b7b71;display:grid;gap:2px;justify-items:center;text-align:center;padding:6px 9px;font-size:10px}.mobile-nav button.active{color:#008d54;background:#eff8f2}.mobile-nav button span{font-size:18px}.topbar h1{font-size:23px}}
+@media(max-width:520px){.topbar{align-items:flex-start}.topbar h1{font-size:21px}.user-name{display:none}.actions{gap:7px}.action{font-size:11px;padding:12px 4px}.balance{padding:22px}.feature-grid{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}.toolbar select{width:100%}.section-head{align-items:flex-start}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
   <div class="brand"><div class="logo">S</div>swiftcash</div>
-  <nav class="nav" id="sideNav">
-    <button class="active" data-page="home"><span class="ico">⌂</span> Overview</button>
-    <button data-page="payments"><span class="ico">⇄</span> Payments</button>
-    <button data-page="activity"><span class="ico">◷</span> Activity</button>
-    <button data-page="card"><span class="ico">▣</span> Cards</button>
-    <button data-page="banking"><span class="ico">▤</span> Banking</button>
-    <button data-page="profile"><span class="ico">⚙</span> Settings</button>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
+    <button data-page="payments"><span class="ico">⇄</span>Payments</button>
+    <button data-page="bills"><span class="ico">▤</span>Pay bills</button>
+    <button data-page="activity"><span class="ico">◷</span>Activity</button>
+    <button data-page="banking"><span class="ico">＋</span>Add money</button>
+    <button data-page="card"><span class="ico">▣</span>Cards</button>
   </nav>
-  <div class="side-bottom">SwiftCash demo<br>Prototype only · No real funds<br>© 2026 SwiftCash</div>
+  <div class="side-bottom"><strong>SwiftCash demo</strong><br>Simulated prototype · No real funds<br>Balances are saved in this browser.</div>
 </aside>
-<main>
-  <header class="topbar">
-    <div><div class="eyebrow">Tuesday, December 10, 2026</div><h1 id="pageTitle">Good morning 👋</h1></div>
-    <div class="user"><div class="avatar">JD</div><div class="user-name"><b>Jordan Davis</b><small>Personal account</small></div></div>
-  </header>
+<div class="main-wrap"><main>
+  <header class="topbar"><div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">Good morning 👋</h1></div><div class="user"><div class="avatar">JD</div><div class="user-name"><b>Jordan Davis</b><small>Personal demo account</small></div></div></header>
+  <div class="demo-banner"><strong>Demo only:</strong> Every transfer, bill payment, and deposit below is simulated in your browser. No real payment method is charged and no money moves.</div>
 
   <section class="page active" id="home">
-    <div class="grid">
-      <div>
-        <div class="balance">
-          <div class="eyebrow">Available demo balance</div>
-          <div class="amount" id="balance">$2,450.00</div>
-          <div class="balance-foot"><span>•••• 2048 · USD</span><span class="pill">Demo account</span></div>
-        </div>
-        <div class="actions">
-          <button class="action" onclick="go('payments')"><span>↗</span>Send</button>
-          <button class="action" onclick="go('payments');document.getElementById('paymentType').value='request'"><span>↙</span>Request</button>
-          <button class="action" onclick="go('banking')"><span>＋</span>Add cash</button>
-          <button class="action" onclick="toast('QR payment preview opened')"><span>▦</span>Scan</button>
-        </div>
-        <div class="section-head"><h2>Recent activity</h2><button class="link" onclick="go('activity')">View all</button></div>
-        <div class="card" id="recentList">
-          <div class="transaction"><div class="tx-icon">☕</div><div class="tx-info"><b>Morning Coffee</b><small>Today · 9:42 AM</small></div><div class="tx-amount negative">−$6.50</div></div>
-          <div class="transaction"><div class="tx-icon">↙</div><div class="tx-info"><b>Payment from Alex</b><small>Yesterday · 4:18 PM</small></div><div class="tx-amount positive">+$85.00</div></div>
-          <div class="transaction"><div class="tx-icon">🛒</div><div class="tx-info"><b>Grocery Market</b><small>Dec 8 · 1:06 PM</small></div><div class="tx-amount negative">−$42.30</div></div>
-        </div>
-      </div>
-      <div>
-        <div class="card"><h2>Your SwiftCash card</h2><div class="mini-card"><div style="font-weight:850">swiftcash</div><div class="chip"></div><div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;2048</div><div class="card-meta"><span>JORDAN DAVIS</span><span>VISA DEMO</span></div></div><button class="btn secondary full" onclick="go('card')">Manage card</button></div>
-        <div class="card" style="margin-top:18px"><h2>Money snapshot</h2><div class="stat"><span class="muted">Money in</span><b class="positive">+$1,280.00</b></div><div class="stat"><span class="muted">Money out</span><b>−$642.80</b></div><div class="stat"><span class="muted">Savings goal</span><b>$600 / $1,000</b></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="page" id="payments">
-    <div class="card form-card">
-      <div class="notice"><b>Demo mode:</b> Payments are simulated locally. No money is sent, requested, deposited or withdrawn.</div>
-      <h2>Payments</h2>
-      <div class="field"><label>Action</label><select id="paymentType" style="padding:13px;border:1px solid #dce5df;border-radius:11px"><option value="send">Send money</option><option value="request">Request money</option></select></div>
-      <div class="field"><label>Recipient username or email</label><input id="recipient" placeholder="e.g. alex@example.com"></div>
-      <div class="field"><label>Amount (USD)</label><input id="payAmount" type="number" min="1" step=".01" placeholder="0.00"></div>
-      <div class="field"><label>Note (optional)</label><input id="payNote" placeholder="What's it for?"></div>
-      <button class="btn full" onclick="makePayment()">Continue</button>
-    </div>
-  </section>
-
-  <section class="page" id="activity">
-    <div class="card"><div class="section-head" style="margin-top:0"><h2>Transaction history</h2><span class="muted" style="font-size:12px">Demo records</span></div><div id="allTransactions">
-      <div class="transaction"><div class="tx-icon">☕</div><div class="tx-info"><b>Morning Coffee</b><small>Today · Card payment</small></div><div class="tx-amount negative">−$6.50</div></div>
-      <div class="transaction"><div class="tx-icon">↙</div><div class="tx-info"><b>Payment from Alex</b><small>Yesterday · Received</small></div><div class="tx-amount positive">+$85.00</div></div>
-      <div class="transaction"><div class="tx-icon">🛒</div><div class="tx-info"><b>Grocery Market</b><small>Dec 8 · Card payment</small></div><div class="tx-amount negative">−$42.30</div></div>
+    <div class="grid"><div>
+      <div class="balance"><div class="eyebrow">Available demo balance</div><div class="amount" id="balance">$2,450.00</div><div class="balance-foot"><span id="accountCurrency">•••• 2048 · USD</span><span class="pill">Demo account</span></div></div>
+      <div class="actions"><button class="action" data-jump="payments"><span>↗</span>Send</button><button class="action" data-jump="payments"><span>↙</span>Request</button><button class="action" data-jump="banking"><span>＋</span>Add money</button><button class="action" data-jump="bills"><span>▤</span>Pay a bill</button></div>
+      <div class="section-head"><h2>Recent activity</h2><button class="link" data-jump="activity">View all →</button></div>
+      <div class="card" id="recentList"></div>
+    </div><div>
+      <div class="card"><h2>Your SwiftCash card</h2><div class="mini-card"><strong>swiftcash</strong><div class="chip"></div><div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;2048</div><div class="card-foot"><span>JORDAN DAVIS</span><span>DEMO</span></div></div></div>
+      <div class="card" style="margin-top:17px"><h2>Money snapshot</h2><div class="stat"><span class="muted">Currency balances</span><b id="currencyCount">3 currencies</b></div><div class="stat"><span class="muted">USD demo balance</span><b id="usdSnapshot">$2,450.00</b></div><div class="stat"><span class="muted">EUR demo balance</span><b id="eurSnapshot">€850.00</b></div><div class="stat"><span class="muted">GBP demo balance</span><b id="gbpSnapshot">£700.00</b></div></div>
+      <div class="card" style="margin-top:17px"><h2>Quick currency</h2><div class="currency-row"><label class="sr-only" for="homeCurrency">Display currency</label><select class="currency" id="homeCurrency"><option value="USD">USD · US Dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British Pound</option></select><span class="helptext">Balances are separate demo wallets.</span></div></div>
     </div></div>
   </section>
 
-  <section class="page" id="card">
-    <div class="grid">
-      <div class="card"><h2>SwiftCash debit card</h2><div class="mini-card" style="max-width:420px"><div style="font-weight:850">swiftcash</div><div class="chip"></div><div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;2048</div><div class="card-meta"><span>JORDAN DAVIS</span><span>VISA DEMO</span></div></div><p class="muted" style="font-size:12px">Illustrative card design. This is not a real payment card.</p></div>
-      <div class="card"><h2>Card controls</h2><div class="stat"><span>Card status</span><b class="positive">Demo active</b></div><div class="stat"><span>Online purchases</span><b>On</b></div><div class="stat"><span>ATM withdrawals</span><b>On</b></div><button class="btn secondary full" onclick="toast('Card controls are a visual demo only')">Manage controls</button></div>
+  <section class="page" id="payments">
+    <div class="card form-card"><h2>Send or request money</h2><p class="page-intro">Record a simulated transfer or request in your selected currency.</p>
+      <div class="field"><label for="paymentType">Action</label><select id="paymentType"><option value="send">Send money</option><option value="request">Request money</option></select></div>
+      <div class="field"><label for="recipient">Recipient username or email</label><input id="recipient" autocomplete="off" placeholder="e.g. alex@example.com" maxlength="120"></div>
+      <div class="field"><label for="payAmount">Amount</label><input id="payAmount" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+      <div class="field"><label for="payCurrency">Currency</label><select id="payCurrency"><option value="USD">USD · US Dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British Pound</option></select></div>
+      <div class="field"><label for="payMethod">Demo payment method</label><select id="payMethod"><option>SwiftCash balance</option><option>Debit or credit card (simulated)</option><option>Bank transfer (simulated)</option><option>Digital wallet (simulated)</option></select></div>
+      <div class="field"><label for="payNote">Note (optional)</label><input id="payNote" maxlength="100" placeholder="What's it for?"></div>
+      <button class="btn full" id="paymentSubmit">Continue</button><p class="helptext">This records a demo transaction only. Never enter payment card or bank account details.</p>
     </div>
+  </section>
+
+  <section class="page" id="bills">
+    <p class="page-intro">Choose a bill category and simulated payment option. This demo does not contact billers.</p>
+    <div class="bill-pay-grid"><div class="card form-card"><h2>Pay a bill</h2>
+      <div class="field"><label for="billCategory">Bill category</label><select id="billCategory"><option>Electricity</option><option>Water</option><option>Gas</option><option>Internet</option><option>Mobile phone</option><option>Rent</option><option>Insurance</option><option>Streaming / subscription</option><option>Other bill</option></select></div>
+      <div class="field"><label for="biller">Company or biller name</label><input id="biller" maxlength="100" placeholder="e.g. City Power"></div>
+      <div class="field"><label for="billReference">Account or reference number (demo)</label><input id="billReference" maxlength="40" autocomplete="off" placeholder="Optional demo reference"></div>
+      <div class="field"><label for="billAmount">Amount</label><input id="billAmount" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+      <div class="field"><label for="billCurrency">Currency</label><select id="billCurrency"><option value="USD">USD · US Dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British Pound</option></select></div>
+      <div class="field"><label for="billMethod">Payment option (simulated)</label><select id="billMethod"><option>SwiftCash balance</option><option>Debit card (simulated)</option><option>Credit card (simulated)</option><option>Bank transfer (simulated)</option><option>Digital wallet (simulated)</option><option>Cash payment reference (simulated)</option></select></div>
+      <button class="btn full" id="billSubmit">Record demo bill payment</button><p class="helptext">Available options are interface previews only. No biller is contacted and no payment is made.</p>
+    </div><div>
+      <div class="notice"><strong>Real bill payments are not enabled.</strong> Connecting card networks, bank transfers, mobile wallets, or billers requires secure payment-provider integrations, a backend, and applicable regulatory/compliance work. This page deliberately collects no banking credentials or card numbers.</div>
+      <div class="card"><h2>Bill categories</h2><div class="stat"><span>Home</span><b>Electricity · Water · Gas</b></div><div class="stat"><span>Connectivity</span><b>Internet · Mobile</b></div><div class="stat"><span>Recurring</span><b>Rent · Insurance · Subscriptions</b></div></div>
+    </div></div>
   </section>
 
   <section class="page" id="banking">
-    <div class="notice"><b>Important:</b> This prototype does not connect to a bank. Never enter real bank credentials or card details here.</div>
-    <div class="feature-grid">
-      <div class="feature"><div class="symbol">＋</div><h3>Add cash</h3><p>Preview a deposit flow. Real deposits need a secure payment/banking integration.</p><button class="btn secondary full" onclick="toast('Demo only: no deposit was made')">Open add cash</button></div>
-      <div class="feature"><div class="symbol">⇧</div><h3>Cash out</h3><p>Preview transferring a balance to a linked account.</p><button class="btn secondary full" onclick="toast('Demo only: no withdrawal was made')">Open cash out</button></div>
-      <div class="feature"><div class="symbol">▤</div><h3>Linked accounts</h3><p>Display connected account placeholders and bank-link onboarding.</p><button class="btn secondary full" onclick="toast('Bank linking is not configured')">Link a bank</button></div>
-      <div class="feature"><div class="symbol">▦</div><h3>QR payments</h3><p>Show a placeholder for scanning or displaying a payment QR code.</p><button class="btn secondary full" onclick="toast('QR scanner requires camera integration')">Open QR</button></div>
+    <div class="card form-card"><h2>Add money</h2><p class="page-intro">Top up a demo wallet in US dollars, euros, or British pounds.</p>
+      <div class="field"><label for="depositAmount">Amount to add</label><input id="depositAmount" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+      <div class="field"><label for="depositCurrency">Currency</label><select id="depositCurrency"><option value="USD">USD · US Dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British Pound</option></select></div>
+      <div class="field"><label for="depositMethod">Demo funding option</label><select id="depositMethod"><option>Debit card top-up (simulated)</option><option>Credit card top-up (simulated)</option><option>Bank transfer (simulated)</option><option>Digital wallet (simulated)</option><option>Cash deposit reference (simulated)</option></select></div>
+      <button class="btn full" id="depositSubmit">Add demo money</button><p class="helptext">This adds demo funds to this browser only. It will not charge a card, contact a bank, or accept real payment details.</p>
     </div>
   </section>
 
-  <section class="page" id="profile">
-    <div class="card form-card"><h2>Profile & settings</h2><div class="field"><label>Display name</label><input value="Jordan Davis"></div><div class="field"><label>Username</label><input value="@jordandavis" readonly></div><div class="field"><label>Email</label><input value="jordan@example.com" readonly></div><div class="stat"><span>Two-step verification</span><b>Demo preview</b></div><div class="stat"><span>Privacy</span><b>Standard demo</b></div><button class="btn secondary full" onclick="toast('Settings saved in this visual preview only')">Save settings</button></div>
-  </section>
-</main>
-</div>
-<nav class="mobile-nav" id="mobileNav">
-  <button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="payments"><span>⇄</span>Pay</button><button data-page="activity"><span>◷</span>Activity</button><button data-page="card"><span>▣</span>Card</button><button data-page="profile"><span>⚙</span>Profile</button>
-</nav>
-<div class="toast" id="toast"></div>
+  <section class="page" id="activity"><div class="card"><div class="section-head"><h2>Transaction history</h2><div class="toolbar"><label for="activityFilter">Filter</label><select id="activityFilter"><option value="all">All activity</option><option value="payment">Transfers</option><option value="bill">Bill payments</option><option value="deposit">Added money</option><option value="request">Requests</option></select></div></div><div id="allTransactions"></div></div></section>
+
+  <section class="page" id="card"><div class="grid"><div class="card"><h2>SwiftCash debit card</h2><div class="mini-card" style="max-width:440px"><strong>swiftcash</strong><div class="chip"></div><div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;2048</div><div class="card-foot"><span>JORDAN DAVIS</span><span>DEMO</span></div></div><p class="helptext" style="margin-top:14px">Illustrative card design only. No card is issued.</p></div><div class="card"><h2>Card controls</h2><div class="stat"><span>Card status</span><b class="positive">Demo preview</b></div><div class="stat"><span>Online purchases</span><b>Not connected</b></div><div class="stat"><span>Freeze card</span><button class="link" id="freezeButton">Preview control</button></div></div></div></section>
+</main></div></div>
+<nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="payments"><span>⇄</span>Pay</button><button data-page="bills"><span>▤</span>Bills</button><button data-page="activity"><span>◷</span>Activity</button><button data-page="banking"><span>＋</span>Add</button></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const titles={home:'Good morning 👋',payments:'Payments',activity:'Activity',card:'Your card',banking:'Banking',profile:'Settings'};
-function go(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
- document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- document.getElementById('pageTitle').textContent=titles[id]||'SwiftCash';
- window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-let balance=2450;
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
-function makePayment(){
- const type=document.getElementById('paymentType').value;
- const who=document.getElementById('recipient').value.trim();
- const amount=Number(document.getElementById('payAmount').value);
- const note=document.getElementById('payNote').value.trim();
- if(!who||!Number.isFinite(amount)||amount<=0){toast('Enter a recipient and a valid amount.');return}
- if(type==='send'&&amount>balance){toast('Insufficient demo balance.');return}
- const signed=(type==='send'?'−':'+' )+'$'+amount.toFixed(2);
- const row=document.createElement('div');row.className='transaction';
- const icon=document.createElement('div');icon.className='tx-icon';icon.textContent=type==='send'?'↗':'↙';
- const info=document.createElement('div');info.className='tx-info';
- const title=document.createElement('b');title.textContent=(type==='send'?'Demo payment to ':'Demo request from ')+who;
- const sub=document.createElement('small');sub.textContent=note||'Just now · Simulated';
- info.append(title,sub);
- const val=document.createElement('div');val.className='tx-amount '+(type==='send'?'negative':'positive');val.textContent=signed;
- row.append(icon,info,val);
- document.getElementById('allTransactions').prepend(row.cloneNode(true));
- document.getElementById('recentList').prepend(row);
- if(type==='send'){balance-=amount;document.getElementById('balance').textContent='$'+balance.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
- document.getElementById('recipient').value='';document.getElementById('payAmount').value='';document.getElementById('payNote').value='';
- toast(type==='send'?'Demo payment recorded. No money was sent.':'Demo request created. No money was requested.');
- go('activity');
-}
+'use strict';
+const CURRENCIES={USD:{symbol:'$',locale:'en-US'},EUR:{symbol:'€',locale:'de-DE'},GBP:{symbol:'£',locale:'en-GB'}};
+const DEFAULT_STATE={balances:{USD:2450,EUR:850,GBP:700},transactions:[
+ {kind:'payment',currency:'USD',amount:-6.50,title:'Morning Coffee',detail:'Card purchase · Demo record',method:'Card payment',time:Date.now()-3600000,icon:'☕'},
+ {kind:'payment',currency:'USD',amount:85,title:'Payment from Alex',detail:'Received · Demo record',method:'SwiftCash balance',time:Date.now()-86400000,icon:'↙'},
+ {kind:'payment',currency:'USD',amount:-42.30,title:'Grocery Market',detail:'Card purchase · Demo record',method:'Card payment',time:Date.now()-172800000,icon:'🛒'}]};
+const STORAGE_KEY='swiftcash-demo-v2';let state=loadState();let activeCurrency='USD';
+const titles={home:'Good morning 👋',payments:'Payments',bills:'Pay bills',activity:'Activity',banking:'Add money',card:'Your card'};
+function loadState(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));if(saved&&saved.balances&&Array.isArray(saved.transactions)){for(const code of Object.keys(CURRENCIES)){if(!Number.isFinite(saved.balances[code]))saved.balances[code]=DEFAULT_STATE.balances[code]}return saved}}catch(_e){}return structuredClone(DEFAULT_STATE)}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(_e){toast('Browser storage is unavailable; changes may not persist after closing this page.')}}
+function formatMoney(amount,currency){const cfg=CURRENCIES[currency]||CURRENCIES.USD;return new Intl.NumberFormat(cfg.locale,{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2}).format(amount)}
+function go(id){if(!titles[id])return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id];window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.jump)));
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',3200)}
+function addTransaction({kind,currency,amount,title,detail,method,icon}){state.transactions.unshift({kind,currency,amount,title,detail,method,time:Date.now(),icon});state.transactions=state.transactions.slice(0,150);saveState();render()}
+function transactionNode(tx){const row=document.createElement('div');row.className='transaction';const icon=document.createElement('div');icon.className='tx-icon';icon.textContent=tx.icon||'↔';const info=document.createElement('div');info.className='tx-info';const title=document.createElement('b');title.textContent=tx.title;const small=document.createElement('small');small.textContent=`${tx.detail} · ${new Date(tx.time).toLocaleString()} · ${tx.currency}`;info.append(title,small);const amount=document.createElement('div');amount.className='tx-amount '+(tx.amount>=0?'positive':'negative');amount.textContent=(tx.amount>=0?'+':'−')+formatMoney(Math.abs(tx.amount),tx.currency);row.append(icon,info,amount);return row}
+function render(){document.getElementById('balance').textContent=formatMoney(state.balances[activeCurrency],activeCurrency);document.getElementById('accountCurrency').textContent=`•••• 2048 · ${activeCurrency}`;document.getElementById('usdSnapshot').textContent=formatMoney(state.balances.USD,'USD');document.getElementById('eurSnapshot').textContent=formatMoney(state.balances.EUR,'EUR');document.getElementById('gbpSnapshot').textContent=formatMoney(state.balances.GBP,'GBP');const recent=document.getElementById('recentList');recent.replaceChildren();state.transactions.slice(0,5).forEach(tx=>recent.append(transactionNode(tx)));if(!state.transactions.length)recent.innerHTML='<div class="empty">No demo activity yet. Try adding money or recording a payment.</div>';renderActivity()}
+function renderActivity(){const list=document.getElementById('allTransactions');if(!list)return;const filter=document.getElementById('activityFilter')?.value||'all';const items=state.transactions.filter(tx=>filter==='all'||tx.kind===filter);list.replaceChildren();if(!items.length){list.innerHTML='<div class="empty">No transactions match this filter.</div>';return}items.forEach(tx=>list.append(transactionNode(tx)))}
+function readAmount(id){const input=document.getElementById(id);const amount=Number(input.value);if(!Number.isFinite(amount)||amount<=0||amount>1000000){toast('Enter a valid amount greater than 0 and no more than 1,000,000.');input.focus();return null}return Math.round((amount+Number.EPSILON)*100)/100}
+function handlePayment(){const type=document.getElementById('paymentType').value;const who=document.getElementById('recipient').value.trim();const amount=readAmount('payAmount');if(amount===null)return;if(!who){toast('Enter a recipient username or email.');document.getElementById('recipient').focus();return}const currency=document.getElementById('payCurrency').value;const method=document.getElementById('payMethod').value;if(type==='send'&&amount>state.balances[currency]){toast(`Not enough demo ${currency} balance. Add demo money first.`);return}if(type==='send')state.balances[currency]=Math.round((state.balances[currency]-amount)*100)/100;addTransaction({kind:type==='send'?'payment':'request',currency,amount:type==='send'?-amount:amount,title:type==='send'?`Demo payment to ${who}`:`Demo request for ${who}`,detail:document.getElementById('payNote').value.trim()||'Simulated locally',method,icon:type==='send'?'↗':'↙'});document.getElementById('recipient').value='';document.getElementById('payAmount').value='';document.getElementById('payNote').value='';toast(type==='send'?'Demo payment recorded. No money was sent.':'Demo request recorded. No money was requested.');go('activity')}
+function handleBill(){const amount=readAmount('billAmount');if(amount===null)return;const biller=document.getElementById('biller').value.trim();if(!biller){toast('Enter the biller or company name.');document.getElementById('biller').focus();return}const currency=document.getElementById('billCurrency').value;if(amount>state.balances[currency]){toast(`Not enough demo ${currency} balance to record this bill.`);return}state.balances[currency]=Math.round((state.balances[currency]-amount)*100)/100;const category=document.getElementById('billCategory').value;const ref=document.getElementById('billReference').value.trim();addTransaction({kind:'bill',currency,amount:-amount,title:`${category} · ${biller}`,detail:ref?`Reference ${ref} · simulated`:'Bill payment · simulated',method:document.getElementById('billMethod').value,icon:'▤'});document.getElementById('biller').value='';document.getElementById('billReference').value='';document.getElementById('billAmount').value='';toast('Demo bill payment recorded. The biller was not contacted.');go('activity')}
+function handleDeposit(){const amount=readAmount('depositAmount');if(amount===null)return;const currency=document.getElementById('depositCurrency').value;state.balances[currency]=Math.round((state.balances[currency]+amount)*100)/100;addTransaction({kind:'deposit',currency,amount,title:'Demo money added',detail:'Simulated top-up',method:document.getElementById('depositMethod').value,icon:'＋'});document.getElementById('depositAmount').value='';toast(`Demo ${currency} added to this browser only. No payment was taken.`);go('home')}
+document.getElementById('paymentSubmit').addEventListener('click',handlePayment);document.getElementById('billSubmit').addEventListener('click',handleBill);document.getElementById('depositSubmit').addEventListener('click',handleDeposit);document.getElementById('activityFilter').addEventListener('change',renderActivity);document.getElementById('homeCurrency').addEventListener('change',event=>{activeCurrency=event.target.value;render()});document.getElementById('freezeButton').addEventListener('click',()=>toast('Card controls are a visual demo; no real card is connected.'));document.querySelectorAll('[data-jump="payments"]').forEach(button=>button.addEventListener('click',()=>{if(button.textContent.includes('Request'))document.getElementById('paymentType').value='request';else document.getElementById('paymentType').value='send'}));
+document.getElementById('todayLabel').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());render();
 </script>
 </body>
 </html>
